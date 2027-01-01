@@ -1,0 +1,54 @@
+id: editorial
+version: 1
+name: {zh: 杂志风, en: Editorial}
+fit:
+  formats: {sit_down_interview: 1.0, keynote_stage: 0.7, podcast_studio: 0.6, street_interview: 0.2}
+  needs_face: true
+canvas: {aspects: [portrait], overlay_px: [1080, 1920], fps: 20}
+base:
+  framing: full_face
+  face_y: 1.38
+  head_zone: [280, 820]
+  zoom:
+    mode: creep
+    creep: 0.07
+    key_punch: 1.035
+    intro: {from: 1.18, dur: 0.9}
+    end_push: 0.035
+  transitions: {broll: zoomblur, max: 2}
+  # Subtle editorial lift without muddy sepia darkening or synthetic grain noise.
+  grade: "eq=saturation=1.02:contrast=1.03"
+  scrim: {enabled: true, height: 760, color: "0x0C0A08", mid_stop: 0.42, mid_alpha: 0.22, bottom_alpha: 0.56}
+  progress_bar: {enabled: true, height: 2, inset_x: 60, y_from_bottom: 94, color: "0xF4EFE6@0.8"}
+overlay:
+  entry: index.html
+  slots:
+    hook: {top: 1110, alt_top: 1110}
+    subtitle: {top: 1560, max_rows: 2}
+    gloss: [{top: 800, left: 48, width: 420}]
+  safe_area: xiaohongshu
+  limits: {effect_text_max: 6, emphasis_gap_s: 3.0}
+fields:
+  required: [title_lines, cues]
+  optional: [kicker, emphasis, numbers, gloss, speakers]
+audio: {bgm: none}
+cover: {layout: editorial_3x4, from_overlay: true}
+caption_layout:
+  font_px: 52
+  inset_px: 60
+  source_limit: 33
+  paging_mode: grouped_screen
+  screen_chars: 12
+  screen_sec: 2.8
+  hold_slack: 2
+  bilingual_align: synced
+  strip_speaker_prefix: false
+  en_key_propagates: false
+meta:
+  desc: {zh: 暖调杂志排版，适合深度访谈与观点切片, en: Warm editorial typography for interviews and talks}
+  tags: [interview, podcast, bilingual]
+  category: interview
+  order: 10
+  package_version: "1.0.0"
+  preview_layout: blur
+qa: {}
